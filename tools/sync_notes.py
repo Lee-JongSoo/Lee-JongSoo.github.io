@@ -20,6 +20,7 @@ import yaml
 IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s#]+\.md)(#[^)\s]*)?\)")
 H1_RE = re.compile(r"^#\s+(.+?)\s*$")
+ANCHOR_RE = re.compile(r'<a id="([^"]+)"></a>')
 
 
 def yaml_str(value: str) -> str:
@@ -82,6 +83,8 @@ def main() -> int:
 
         body = IMAGE_RE.sub(replace_image, body)
         body = MD_LINK_RE.sub(replace_link, body)
+        # <a id="x"></a> 앵커는 href 가 없어 html-proofer 가 실패로 본다. 같은 역할의 span 으로 바꾼다.
+        body = ANCHOR_RE.sub(r'<span id="\1"></span>', body)
 
         date = str(e["date"])
         front = [
