@@ -4,7 +4,6 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-백엔드 기술면접을 준비하며 정리한 공부노트입니다. 외운 문장이 아니라 원리로 답할 수 있도록 그림, 예제 코드, 면접 질문과 모범 답변을 함께 담았습니다.
+백엔드 개발을 하며 직접 겪은 장애와 문제 해결 과정을 기록합니다. 무엇이 일어났고, 처음에 무엇을 잘못 짚었고, 원인을 어떻게 찾아 어떻게 고쳤는지를 원리와 함께 씁니다.
 
-- 원본 노트: [Lee-JongSoo/study-notes](https://github.com/Lee-JongSoo/study-notes)
-- 노트 저장소에 푸시하면 GitHub Actions 가 이 블로그에 자동으로 반영합니다.
+- GitHub: [Lee-JongSoo](https://github.com/Lee-JongSoo)

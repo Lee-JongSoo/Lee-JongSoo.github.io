@@ -31,7 +31,5 @@ assets/js/dist
 .DS_Store
 Thumbs.db
 
-# study-notes 에서 CI 가 생성하는 파일 (커밋하지 않음)
-_notes_src
-_posts/*.md
-assets/img/posts/
+# 작성 중인 초안은 로컬에만 둔다 (완성되면 _posts/ 로 옮겨 커밋)
+_drafts/

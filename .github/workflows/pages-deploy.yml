@@ -8,14 +8,6 @@ on:
       - README.md
       - LICENSE
 
-  # study-notes 저장소에 푸시하면 notify-blog.yml 이 이 이벤트를 보낸다
-  repository_dispatch:
-    types: [study-notes-updated]
-
-  # 토큰 설정 전이나 놓친 경우를 위한 안전장치: 매일 07:00 KST
-  schedule:
-    - cron: "0 22 * * *"
-
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -38,22 +30,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
-      - name: Checkout study-notes
-        uses: actions/checkout@v7
-        with:
-          repository: Lee-JongSoo/study-notes
-          path: _notes_src
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-
-      - name: Convert notes to posts
-        run: |
-          pip install pyyaml
-          python3 tools/sync_notes.py _notes_src .
 
       - name: Setup Pages
         id: pages
