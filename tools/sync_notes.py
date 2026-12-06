@@ -7,15 +7,18 @@
 - 첫 번째 '# 제목' 줄은 front matter 의 title 로 옮기고 본문에서 뺀다.
 - 노트 옆 그림 폴더의 이미지는 assets/img/posts/<slug>/ 로 복사하고 경로를 바꾼다.
 - 다른 노트(.md)로 가는 링크는 블로그 글 주소로 바꾼다. 블로그에 없는 노트면 링크를 풀어 글자만 남긴다.
+- source 가 있으면(요약 글) 글 끝에 GitHub 원본 노트 링크를 붙인다.
 """
 
 import re
 import shutil
 import sys
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 import yaml
+
+NOTES_REPO_URL = "https://github.com/Lee-JongSoo/study-notes"
 
 IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s#]+\.md)(#[^)\s]*)?\)")
@@ -85,6 +88,19 @@ def main() -> int:
         body = MD_LINK_RE.sub(replace_link, body)
         # <a id="x"></a> 앵커는 href 가 없어 html-proofer 가 실패로 본다. 같은 역할의 span 으로 바꾼다.
         body = ANCHOR_RE.sub(r'<span id="\1"></span>', body)
+
+        # 요약 글이면 끝에 원본 노트 링크를 붙인다.
+        if e.get("source"):
+            source_path = notes_root / e["source"]
+            if not source_path.is_file():
+                raise SystemExit(f"원본 노트 없음: {e['source']}")
+            source_url = f"{NOTES_REPO_URL}/blob/main/{quote(e['source'])}"
+            body = body.rstrip() + (
+                "\n\n---\n\n"
+                "> 이 글은 요약본입니다. 예제 코드와 출력 순서 풀이, 전체 면접 답변, 출처는 "
+                f"[원본 노트]({source_url})에서 볼 수 있습니다.\n"
+                "{: .prompt-info }\n"
+            )
 
         date = str(e["date"])
         front = [
